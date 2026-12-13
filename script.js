@@ -1,5 +1,5 @@
 // Add the official business email before launch to activate the enquiry mail link.
-const CONTACT_EMAIL = 'ADD_OFFICIAL_EMAIL_HERE';
+const CONTACT_EMAIL = 'support@futuretron.in';
 
 const toggle = document.querySelector('.menu-toggle');
 const nav = document.querySelector('.nav');
