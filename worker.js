@@ -44,6 +44,8 @@ export default {
         })
       });
       if (!sent.ok) {
+        const resendError = await sent.text();
+        console.error("Resend API error:", sent.status, resendError.slice(0, 1500));
         return json({ error: "The enquiry could not be sent right now. Please try again later." }, 502);
       }
       return json({ ok: true });
