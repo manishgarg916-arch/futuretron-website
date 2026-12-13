@@ -1,6 +1,3 @@
-// Add the official business email before launch to activate the enquiry mail link.
-const CONTACT_EMAIL = 'support@futuretron.in';
-
 const toggle = document.querySelector('.menu-toggle');
 const nav = document.querySelector('.nav');
 
@@ -22,22 +19,29 @@ const year = document.getElementById('year');
 if (year) year.textContent = new Date().getFullYear();
 
 const form = document.getElementById('enquiry-form');
-form?.addEventListener('submit', (event) => {
+form?.addEventListener('submit', async (event) => {
   event.preventDefault();
+  const button = form.querySelector('button[type="submit"]');
   const note = document.getElementById('form-note');
-  if (CONTACT_EMAIL === 'ADD_OFFICIAL_EMAIL_HERE') {
-    note.textContent = 'The enquiry form is ready. The website owner needs to add the official business email in script.js before enquiries can be sent.';
-    return;
-  }
   const data = new FormData(form);
-  const subject = encodeURIComponent('Website enquiry - ' + data.get('interest'));
-  const body = encodeURIComponent(
-    'Name: ' + data.get('name') + '\n' +
-    'Email: ' + data.get('email') + '\n' +
-    'Company: ' + (data.get('company') || 'Not provided') + '\n' +
-    'Interested in: ' + data.get('interest') + '\n\n' +
-    'Message:\n' + (data.get('message') || 'Not provided')
-  );
-  window.location.href = 'mailto:' + CONTACT_EMAIL + '?subject=' + subject + '&body=' + body;
-  note.textContent = 'Your email application should open with the enquiry prepared. Send the email to complete your enquiry.';
+  const payload = Object.fromEntries(data.entries());
+  button.disabled = true;
+  button.textContent = 'Sending enquiry...';
+  note.textContent = 'Sending your enquiry securely. Please wait.';
+  try {
+    const response = await fetch('/api/enquiry', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error || 'Unable to send enquiry.');
+    form.reset();
+    note.textContent = 'Thank you. Your enquiry has been sent successfully to Futuretron Tech.';
+  } catch (error) {
+    note.textContent = error.message || 'Something went wrong. Please try again later.';
+  } finally {
+    button.disabled = false;
+    button.innerHTML = 'Send enquiry <span>↗</span>';
+  }
 });
