@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Futuretron emblem">
+  <title>Futuretron Tech India</title>
+  <!-- Outer badge -->
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#15181C" />
+  <rect x="3" y="3" width="58" height="58" rx="13" fill="none" stroke="#2E343D" stroke-width="1.2" />
+
+  <!-- Subtle tricolor circuit arcs echoing the Futuretron elephant-PCB identity -->
+  <path d="M14 21 A22 22 0 0 1 36 10" fill="none" stroke="#C85322" stroke-width="2.5" stroke-linecap="round" />
+  <path d="M51 39 A22 22 0 0 1 28 54" fill="none" stroke="#1C7C54" stroke-width="2.5" stroke-linecap="round" />
+
+  <!-- Stylized geometric elephant head silhouette + PCB trace nodes -->
+  <path
+    d="M19 25 C19 18, 25 14, 33 14 C41 14, 47 19, 47 28 C47 33, 44 37, 40 39 L40 46 C40 49, 43 50, 45 48"
+    fill="none"
+    stroke="#F6F4EF"
+    stroke-width="2.6"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <!-- Ear silhouette -->
+  <path
+    d="M27 21 C20 21, 15 26, 15 33 C15 39, 19 42, 24 41 C27 40, 29 37, 29 33"
+    fill="#1E5B9A"
+    fill-opacity="0.92"
+    stroke="#F6F4EF"
+    stroke-width="1.8"
+    stroke-linejoin="round"
+  />
+  <!-- Tusk accent -->
+  <path
+    d="M35 38 C32 42, 28 45, 23 46"
+    fill="none"
+    stroke="#C85322"
+    stroke-width="2.4"
+    stroke-linecap="round"
+  />
+  <!-- PCB trace lines inside head -->
+  <path d="M31 20 L36 20 L39 23 L43 23" fill="none" stroke="#1C7C54" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M29 27 L34 27 L37 30" fill="none" stroke="#F6F4EF" stroke-width="1.5" stroke-linecap="round" />
+  <path d="M21 31 L24 31 L26 33" fill="none" stroke="#F6F4EF" stroke-width="1.4" stroke-linecap="round" />
+  <circle cx="43.5" cy="23" r="1.9" fill="#C85322" />
+  <circle cx="37.5" cy="30" r="1.8" fill="#1C7C54" />
+  <circle cx="29" cy="20" r="1.6" fill="#F6F4EF" />
+  <circle cx="34.5" cy="27" r="1.2" fill="#F6F4EF" />
+  <!-- Eye node -->
+  <circle cx="39" cy="26.5" r="1.7" fill="#F6F4EF" />
+</svg>
