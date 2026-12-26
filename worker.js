@@ -16,6 +16,7 @@ export default {
       const name = String(data.name || "").trim().slice(0, 120);
       const email = String(data.email || "").trim().slice(0, 254);
       const company = String(data.company || "").trim().slice(0, 160);
+      const phone = String(data.phone || "").trim().slice(0, 40);
       const interest = String(data.interest || "").trim().slice(0, 120);
       const message = String(data.message || "").trim().slice(0, 4000);
       if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !interest) {
@@ -27,6 +28,7 @@ export default {
         "Name: " + name,
         "Email: " + email,
         "Company: " + (company || "Not provided"),
+        "Phone / WhatsApp: " + (phone || "Not provided"),
         "Interested in: " + interest,
         "",
         "Message:",
